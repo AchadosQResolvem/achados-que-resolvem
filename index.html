@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achadinhos da Shopee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --laranja: #ea4c1d;
+      --laranja-forte: #c93b12;
+      --laranja-claro: #fff3ed;
+      --laranja-borda: #f5c7b5;
+      --branco: #ffffff;
+      --tinta: #1f1714;
+      --tinta-suave: #5f4f49;
+      --linha: #ead7cf;
+      --sombra-laranja: 0 12px 28px -12px rgba(201, 59, 18, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, #ff6b35 0%, var(--laranja) 42%, #b8330d 100%);
+      color: var(--branco);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 44px;
+    }
+
+    .painel {
+      width: 100%;
+      max-width: 520px;
+      background: var(--branco);
+      color: var(--tinta);
+      border-radius: 28px;
+      padding: 32px 22px 26px;
+      box-shadow: 0 24px 60px rgba(38, 10, 2, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* HEADER */
+    .topo {
+      text-align: center;
+    }
+
+    .logo-moldura {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 26px;
+      padding: 4px;
+      background: linear-gradient(155deg, #ff7a45, var(--laranja-forte));
+      box-shadow: var(--sombra-laranja);
+    }
+
+    .logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 22px;
+      background: var(--branco);
+      display: block;
+    }
+
+    .topo h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.75rem;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--laranja-forte);
+      margin-bottom: 8px;
+    }
+
+    .topo p {
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--tinta-suave);
+      max-width: 38ch;
+      margin: 0 auto;
+    }
+
+    /* BARRAS SEPARADORAS */
+    .divisor {
+      border: none;
+      height: 2px;
+      margin: 24px 0;
+      background: linear-gradient(90deg, transparent, var(--laranja), transparent);
+      opacity: 0.45;
+    }
+
+    /* CATEGORIAS */
+    .categoria-box {
+      background: var(--laranja);
+      border-radius: 20px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--sombra-laranja);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .categoria-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-categoria {
+      width: 100%;
+      background: transparent;
+      color: var(--branco);
+      border: none;
+      padding: 17px 20px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .btn-categoria:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .seta {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--branco);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+
+    .categoria-box.aberto > .btn-categoria .seta {
+      transform: rotate(180deg);
+      background: var(--branco);
+      color: var(--laranja-forte);
+    }
+
+    .conteudo-categoria {
+      display: none;
+      padding: 0 12px 12px;
+    }
+
+    .categoria-box.aberto > .conteudo-categoria {
+      display: block;
+    }
+
+    /* PRODUTOS (BRANCO SOBRE LARANJA) */
+    .produto-box {
+      background: var(--branco);
+      border-radius: 16px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      border: 1px solid var(--laranja-borda);
+    }
+
+    .produto-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-produto {
+      width: 100%;
+      background: var(--branco);
+      color: var(--tinta);
+      border: none;
+      padding: 10px 14px 10px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .btn-produto:hover {
+      background: var(--laranja-claro);
+    }
+
+    .produto-resumo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .thumb-1x1 {
+      width: 52px;
+      height: 52px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+      border: 1.5px solid var(--laranja-borda);
+      background: var(--laranja-claro);
+    }
+
+    .nome-btn-produto {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--tinta);
+    }
+
+    .btn-produto .seta {
+      background: var(--laranja-claro);
+      color: var(--laranja-forte);
+      width: 28px;
+      height: 28px;
+    }
+
+    .produto-box.aberto > .btn-produto .seta {
+      transform: rotate(180deg);
+      background: var(--laranja);
+      color: var(--branco);
+    }
+
+    /* CONTEUDO DO PRODUTO */
+    .conteudo-produto {
+      display: none;
+      padding: 14px;
+      border-top: 1px solid var(--linha);
+      background: linear-gradient(180deg, var(--branco) 0%, var(--laranja-claro) 100%);
+    }
+
+    .produto-box.aberto > .conteudo-produto {
+      display: block;
+    }
+
+    .capa-produto {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 14px;
+      border: 1px solid var(--laranja-borda);
+      background: var(--branco);
+    }
+
+    .nome-produto {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1.25;
+      color: var(--laranja-forte);
+      margin-bottom: 6px;
+    }
+
+    .desc-produto {
+      font-size: 0.9rem;
+      line-height: 1.52;
+      color: var(--tinta-suave);
+      margin-bottom: 14px;
+    }
+
+    .video-produto {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      background: #140c09;
+      display: block;
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--laranja);
+      color: var(--branco);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 18px -8px rgba(201, 59, 18, 0.65);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-link:hover {
+      background: var(--laranja-forte);
+      transform: translateY(-1px);
+    }
+
+    /* FOOTER */
+    .rodape {
+      text-align: center;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--tinta-suave);
+    }
+
+    .rodape strong {
+      color: var(--laranja-forte);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="painel">
+    <header class="topo">
+      <div class="logo-moldura">
+        <img src="https://picsum.photos/seed/shopee-logo/240/240" alt="Logo do canal" class="logo">
+      </div>
+      <h1>Achadinhos da Shopee</h1>
+      <p>Seleção direta de utilidades que resolvem o dia a dia — sem enrolação.</p>
+    </header>
+
+    <hr class="divisor">
+
+    <main id="categorias-root"></main>
+
+    <hr class="divisor">
+
+    <footer class="rodape">
+      <p><strong>Achadinhos da Shopee</strong> • Curadoria independente</p>
+      <p>Valores, cupons e estoque sujeitos à alteração na loja.</p>
+    </footer>
+  </div>
+
+  <script>
+    const dados = [
+      {
+        categoria: "Limpeza & Casa",
+        produtos: [
+          {
+            nome: "Rodo de silicone mágico",
+            foto1x1: "https://picsum.photos/seed/rodo-1x1/300/300",
+            capa: "https://picsum.photos/seed/rodo-capa/900/560",
+            descricao: "Rodo de silicone para puxar água e pelos com facilidade. (Confirme a descrição exata do anúncio antes de publicar.)",
+            video: "",
+            link: "https://s.shopee.com.br/3qPmkZ1l6b"
+          }
+        ]
+      },
+      {
+        categoria: "Cozinha",
+        produtos: [
+          {
+            nome: "Cortador",
+            foto1x1: "https://picsum.photos/seed/cortador-1x1/300/300",
+            capa: "https://picsum.photos/seed/cortador-capa/900/560",
+            descricao: "Utensílio de corte para agilizar o preparo diário na cozinha. (Confirme o modelo e a descrição exata do anúncio antes de publicar.)",
+            video: "",
+            link: "https://s.shopee.com.br/4VfVC7wwmg"
+          }
+        ]
+      }
+    ];
+
+    const root = document.getElementById("categorias-root");
+
+    dados.forEach((grupo) => {
+      const catBox = document.createElement("section");
+      catBox.className = "categoria-box";
+
+      const catBtn = document.createElement("button");
+      catBtn.type = "button";
+      catBtn.className = "btn-categoria";
+      catBtn.innerHTML = `<span>${grupo.categoria}</span><span class="seta" aria-hidden="true">▼</span>`;
+      catBtn.addEventListener("click", () => catBox.classList.toggle("aberto"));
+
+      const catConteudo = document.createElement("div");
+      catConteudo.className = "conteudo-categoria";
+
+      grupo.produtos.forEach((item) => {
+        const prodBox = document.createElement("div");
+        prodBox.className = "produto-box";
+
+        const prodBtn = document.createElement("button");
+        prodBtn.type = "button";
+        prodBtn.className = "btn-produto";
+        prodBtn.innerHTML = `
+          <div class="produto-resumo">
+            <img src="${item.foto1x1}" alt="${item.nome}" class="thumb-1x1">
+            <span class="nome-btn-produto">${item.nome}</span>
+          </div>
+          <span class="seta" aria-hidden="true">▼</span>
+        `;
+        prodBtn.addEventListener("click", () => prodBox.classList.toggle("aberto"));
+
+        const prodConteudo = document.createElement("div");
+        prodConteudo.className = "conteudo-produto";
+
+        const blocoVideo = item.video
+          ? `<video class="video-produto" controls preload="metadata">
+               <source src="${item.video}" type="video/mp4">
+             </video>`
+          : "";
+
+        prodConteudo.innerHTML = `
+          <img src="${item.capa}" alt="Capa de ${item.nome}" class="capa-produto">
+          <h2 class="nome-produto">${item.nome}</h2>
+          <p class="desc-produto">${item.descricao}</p>
+          ${blocoVideo}
+          <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-link">
+            Abrir na Shopee
+          </a>
+        `;
+
+        prodBox.appendChild(prodBtn);
+        prodBox.appendChild(prodConteudo);
+        catConteudo.appendChild(prodBox);
+      });
+
+      catBox.appendChild(catBtn);
+      catBox.appendChild(catConteudo);
+      root.appendChild(catBox);
+    });
+  </script>
+</body>
+</html>
