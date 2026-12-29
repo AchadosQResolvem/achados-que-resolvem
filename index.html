@@ -17,6 +17,8 @@
       --tinta: #1f1714;
       --tinta-suave: #5f4f49;
       --linha: #ead7cf;
+      --estrela-cheia: #f59e0b;
+      --estrela-vazia: #e8d5cc;
       --sombra-laranja: 0 12px 28px -12px rgba(201, 59, 18, 0.45);
     }
 
@@ -295,12 +297,77 @@
       background: var(--branco);
     }
 
+    .cabecalho-produto-aberto {
+      margin-bottom: 10px;
+    }
+
     .nome-produto {
       font-family: "Fraunces", Georgia, serif;
       font-size: 1.2rem;
       line-height: 1.25;
       color: var(--laranja-forte);
       margin-bottom: 6px;
+    }
+
+    /* AVALIACAO FRACIONADA */
+    .avaliacao-produto {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 8px;
+      border-radius: 999px;
+      background: var(--branco);
+      border: 1px solid var(--laranja-borda);
+      box-shadow: 0 2px 8px rgba(201, 59, 18, 0.08);
+      line-height: 1;
+    }
+
+    .avaliacao-nota {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--tinta);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .avaliacao-estrelas {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .estrela-slot {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .estrela-slot svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .estrela-fundo {
+      fill: var(--estrela-vazia);
+    }
+
+    .estrela-frente-wrap {
+      position: absolute;
+      inset: 0;
+      width: calc(var(--fill, 0) * 100%);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .estrela-frente {
+      fill: var(--estrela-cheia);
+      filter: drop-shadow(0 1px 1px rgba(245, 158, 11, 0.25));
     }
 
     .desc-produto {
@@ -400,6 +467,7 @@
             foto1x1: "logo-rodo.webp",
             capa: "capa-rodo.webp",
             descricao: "Remove pelos de pet sem levantar poeira, seca pisos e vidros em uma passada e vem com gancho prático para pendurar.",
+            avaliacao: 5,
             video: "",
             link: "https://s.shopee.com.br/3qPmkZ1l6b"
           }
@@ -413,6 +481,7 @@
             foto1x1: "logo-cortador.webp",
             capa: "capa-cortador.webp",
             descricao: "Com 6 lâminas em aço inox e corpo ergonômico em PP alimentar, fatia banana, salsicha e pepino em rodelas uniformes num só aperto.",
+            avaliacao: 4.7,
             video: "",
             link: "https://s.shopee.com.br/4VfVC7wwmg"
           }
@@ -426,12 +495,54 @@
             foto1x1: "logo-tapete.webp",
             capa: "capa-tapete.webp",
             descricao: "Secagem rápida, toque macio e base antiderrapante para mais segurança e praticidade ao sair do banho.",
+            avaliacao: 4.9,
             video: "",
             link: "https://s.shopee.com.br/2BHaaMfdZE"
           }
         ]
       }
     ];
+
+    const ESTRELA_PATH = "M12 2.1l2.96 6 6.62.96-4.79 4.67 1.13 6.6L12 17.22l-5.92 3.11 1.13-6.6L2.42 9.06l6.62-.96L12 2.1z";
+
+    function formatarNota(valor) {
+      const numero = Math.max(0, Math.min(5, Number(valor) || 0));
+      const arredondado = Math.round(numero * 10) / 10;
+      return Number.isInteger(arredondado)
+        ? String(arredondado)
+        : arredondado.toFixed(1).replace(".", ",");
+    }
+
+    function renderAvaliacao(valor) {
+      const nota = Math.max(0, Math.min(5, Number(valor) || 0));
+      const textoNota = formatarNota(nota);
+
+      let estrelasHTML = "";
+      for (let i = 0; i < 5; i++) {
+        const preenchimento = Math.max(0, Math.min(1, nota - i));
+        const frac = Math.round(preenchimento * 10) / 10;
+
+        estrelasHTML += `
+          <span class="estrela-slot" style="--fill: ${frac};" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path class="estrela-fundo" d="${ESTRELA_PATH}"></path>
+            </svg>
+            <span class="estrela-frente-wrap">
+              <svg viewBox="0 0 24 24">
+                <path class="estrela-frente" d="${ESTRELA_PATH}"></path>
+              </svg>
+            </span>
+          </span>
+        `;
+      }
+
+      return `
+        <div class="avaliacao-produto" aria-label="Avaliação ${textoNota} de 5 estrelas">
+          <span class="avaliacao-nota">${textoNota}</span>
+          <span class="avaliacao-estrelas">${estrelasHTML}</span>
+        </div>
+      `;
+    }
 
     const root = document.getElementById("categorias-root");
 
@@ -475,7 +586,10 @@
 
         prodConteudo.innerHTML = `
           <img src="${item.capa}" alt="Capa de ${item.nome}" class="capa-produto">
-          <h2 class="nome-produto">${item.nome}</h2>
+          <div class="cabecalho-produto-aberto">
+            <h2 class="nome-produto">${item.nome}</h2>
+            ${renderAvaliacao(item.avaliacao)}
+          </div>
           <p class="desc-produto">${item.descricao}</p>
           ${blocoVideo}
           <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-link">
