@@ -131,6 +131,51 @@
       transform: translateY(-1px);
     }
 
+    /* COMPARTILHAR SITE */
+    .acoes-topo {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .btn-compartilhar-site {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--laranja);
+      background: var(--laranja);
+      color: var(--branco);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -10px rgba(201, 59, 18, 0.7);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-compartilhar-site:hover {
+      background: var(--laranja-forte);
+      border-color: var(--laranja-forte);
+      transform: translateY(-1px);
+    }
+
+    .btn-compartilhar-site.copiado {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: var(--sucesso);
+      box-shadow: none;
+    }
+
+    .btn-compartilhar-site svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
     /* BARRAS SEPARADORAS */
     .divisor {
       border: none;
@@ -647,6 +692,13 @@
           Instagram
         </a>
       </nav>
+
+      <div class="acoes-topo">
+        <button type="button" id="btn-compartilhar-site" class="btn-compartilhar-site">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+          <span class="label-compartilhar-site">Compartilhar site</span>
+        </button>
+      </div>
     </header>
 
     <hr class="divisor">
@@ -742,6 +794,17 @@
             vendidos: 6000,
             video: "",
             link: "https://s.shopee.com.br/50boub8sh4"
+          },
+          {
+            nome: "2026 T10 Ultra Smartwatch 1 : 1 Tela Original Série 9 2.2 Polegadas Bluetooth À Prova D'água NFC",
+            foto1x1: "logo-t10-ultra.webp",
+            capa: "capa-t10-ultra.webp",
+            descricao: "Smartwatch WATCH9 (Oneleafstar) com tela sensível ao toque, chamadas Bluetooth, carregamento sem fio magnético, pulseira de silicone, sensores de saúde e notificações. Garantia de 1 mês e Anatel 197152212202.",
+            avaliacao: 4.7,
+            qtdAvaliacoes: 2300,
+            vendidos: 4000,
+            video: "",
+            link: "https://shopee.com.br/2026-T10-Ultra-Smartwatch-1-1-Tela-Original-S%C3%A9rie-9-2.2-Polegadas-Bluetooth-%C3%80-Prova-D'%C3%A1gua-NFC-i.1548587836.22799018007?extraParams=%7B%22display_model_id%22%3A209619230930%2C%22model_selection_logic%22%3A3%7D&image_ids=br-11134207-820lx-mlm8bflaj30mbe"
           }
         ]
       }
@@ -816,6 +879,48 @@
       `;
     }
 
+    async function copiarTexto(texto) {
+      try {
+        await navigator.clipboard.writeText(texto);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = texto;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+    }
+
+    async function compartilharSite(botao) {
+      const urlSite = window.location.href;
+      const tituloSite = document.title || "Achadinhos da Shopee";
+      const labelEl = botao.querySelector(".label-compartilhar-site");
+      const textoOriginal = "Compartilhar site";
+
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: tituloSite,
+            text: "Confira os achadinhos da Shopee selecionados aqui:",
+            url: urlSite
+          });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+
+      await copiarTexto(urlSite);
+      botao.classList.add("copiado");
+      labelEl.textContent = "Link copiado!";
+      clearTimeout(botao._timer);
+      botao._timer = setTimeout(() => {
+        botao.classList.remove("copiado");
+        labelEl.textContent = textoOriginal;
+      }, 1800);
+    }
+
     async function compartilharAchado(item, botao) {
       const textoCompartilhar = `${item.nome} — ${item.link}`;
       const textoOriginal = botao.dataset.labelOriginal;
@@ -833,16 +938,7 @@
         if (err && err.name === "AbortError") return;
       }
 
-      try {
-        await navigator.clipboard.writeText(textoCompartilhar);
-      } catch {
-        const temp = document.createElement("textarea");
-        temp.value = textoCompartilhar;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-      }
+      await copiarTexto(textoCompartilhar);
 
       botao.classList.add("copiado");
       botao.querySelector(".label-compartilhar").textContent = "Copiado!";
@@ -858,6 +954,9 @@
     const buscaWrap = document.getElementById("busca-wrap");
     const btnLimparBusca = document.getElementById("btn-limpar-busca");
     const buscaStatus = document.getElementById("busca-status");
+    const btnCompartilharSite = document.getElementById("btn-compartilhar-site");
+
+    btnCompartilharSite.addEventListener("click", () => compartilharSite(btnCompartilharSite));
 
     function normalizar(texto) {
       return String(texto || "")
